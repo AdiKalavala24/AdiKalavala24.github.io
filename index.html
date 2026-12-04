@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aditya Kalavala — CS &amp; AI @ Purdue</title>
+  <meta name="description" content="Aditya Kalavala: Purdue CS &amp; AI student building agentic systems, document pipelines and learning tools. Co-founder of CodeEdu.">
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:title" content="Aditya Kalavala">
+  <meta property="og:description" content="CS &amp; AI @ Purdue. Agentic systems, document pipelines, learning tools.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1020'/%3E%3Cpath d='M9 23 16 8l7 15M12 18h8' stroke='%2322c55e' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#top" aria-label="Aditya Kalavala, home">AK<span>.</span></a>
+    <nav aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="chip-btn" id="accent-btn" type="button" aria-label="Change accent colour" title="Change accent colour"><i class="dot"></i></button>
+      <button class="chip-btn kbd" id="palette-btn" type="button" aria-label="Open command palette">
+        <span>Search</span><kbd id="kbd-hint">Ctrl K</kbd>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <p class="eyebrow reveal">Purdue University · CS &amp; AI · Class of 2028</p>
+      <h1 class="reveal">Aditya<br>Kalavala<span class="cursor" aria-hidden="true"></span></h1>
+      <p class="role reveal">I build <span id="rotator" class="rot">agentic systems</span></p>
+      <p class="lede reveal">Student engineer working on LLM agents, document pipelines and learning tools, plus the nonprofit that taught 800+ people to hack.</p>
+      <div class="cta reveal">
+        <a class="btn primary" href="#projects">See projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+        <a class="btn ghost" id="resume-link" href="#" hidden>Résumé ↗</a>
+      </div>
+      <ul class="stats reveal" aria-label="Highlights">
+        <li><b data-count="800" data-suffix="+">0</b><span>hackathon participants</span></li>
+        <li><b data-count="10">0</b><span>countries reached by CodeEdu</span></li>
+        <li><b data-count="308" data-suffix="M+">0</b><span>records analyzed in one pipeline</span></li>
+      </ul>
+      <a class="scroll-hint" href="#about" aria-label="Scroll to about">↓</a>
+    </section>
+
+    <section id="about" class="section">
+      <h2 class="reveal"><span class="idx">01</span> About</h2>
+      <div class="about-grid">
+        <div class="bio reveal">
+          <p>I'm a computer science and AI student at Purdue (Dean's List) who likes problems where software meets messy real-world input: scanned tax forms, children's attention, travel itineraries, long agent transcripts.</p>
+          <p>Most of what I build is agentic or document-heavy. At Capital One I built an autonomous pipeline where Claude Code plans and runs SQL against Snowflake. Through Purdue Venture Consulting I shipped an on-device K-1 scanner now used on real tax documents. On the side I build apps like Chiron, an adaptive learning app for grades K–4, and Wayport, an agentic business-travel platform.</p>
+          <p>I co-founded <a href="#proj-codeedu" data-open="codeedu">CodeEdu</a>, a nonprofit that runs hackathons and free online classes worldwide. Before that I taught coding, math and swimming, which is probably why I care about explaining things clearly.</p>
+          <p class="muted">Interests: AI/ML, quantitative finance and market microstructure, systems engineering, early-stage startups.</p>
+        </div>
+        <aside class="card terminal reveal" aria-label="Quick facts">
+          <div class="term-bar"><i></i><i></i><i></i><span>~/aditya</span></div>
+          <pre id="term" aria-live="polite"></pre>
+          <div class="term-in"><span>$</span><input id="term-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal: try help" placeholder="try: help"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <h2 class="reveal"><span class="idx">02</span> Projects</h2>
+      <p class="sub reveal">Things I've built. Click a card for the details.</p>
+      <div class="filters reveal" role="tablist" aria-label="Filter projects" id="filters"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <section id="experience" class="section">
+      <h2 class="reveal"><span class="idx">03</span> Experience &amp; leadership</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section id="stack" class="section">
+      <h2 class="reveal"><span class="idx">04</span> Toolbox</h2>
+      <div class="stack reveal" id="stack"></div>
+    </section>
+
+    <section id="contact" class="section contact">
+      <h2 class="reveal"><span class="idx">05</span> Contact</h2>
+      <p class="big reveal">Working on something with agents, documents or education? Say hi.</p>
+      <div class="links reveal" id="links"></div>
+      <p class="muted reveal">Tip: press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> to jump anywhere.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© <span id="yr"></span> Aditya Kalavala</span>
+    <span>Built by hand: HTML, CSS, a little JS.</span>
+  </footer>
+
+  <dialog id="modal" aria-labelledby="m-title">
+    <form method="dialog"><button class="close" aria-label="Close">✕</button></form>
+    <div id="m-body"></div>
+  </dialog>
+
+  <dialog id="palette" aria-label="Command palette">
+    <input id="p-input" type="text" placeholder="Type a command or search…" aria-label="Search commands" autocomplete="off">
+    <ul id="p-list" role="listbox"></ul>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
