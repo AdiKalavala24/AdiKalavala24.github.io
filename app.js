@@ -129,13 +129,13 @@
   ];
 
   const TIMELINE = [
-    { t: "Capital One", when: "Jun – Aug 2026", d: "Software engineering intern on Multicard Acquisition. Built a greenfield autonomous analytics pipeline on Snowflake. Return offer for Summer 2027." },
-    { t: "Elysian Wealth Ventures (via PVC)", when: "Jan 2026 – present", d: "Software & product engineering. On-device K-1 OCR, a full-stack extraction tool, and a privacy-first portfolio assistant." },
-    { t: "VR networking research", when: "Jun 2026 – present", d: "Meta-funded research under Prof. Sonia Fahmy: a Python and Unity simulator for multi-user adaptive streaming over WiFi to VR/XR users." },
-    { t: "ESAP: Embedded Systems @ Purdue", when: "Software Developer", d: "Working on 3D detection and collision-free path planning for the club's Wall-E robot." },
-    { t: "PURPL", when: "Aug – Dec 2025", d: "Software engineer at Purdue's rocket propulsion lab. Built the telemetry data platform and moved 3 legacy apps to Docker." },
-    { t: "CodeEdu", when: "Nov 2023 – Aug 2025", d: "Co-founder and VP of a nonprofit that raised $30K+ and hosted 6 hackathons with 800+ participants." },
-    { t: "Ziplyne", when: "May – Aug 2023", d: "Software engineering intern building financial data visualization tools in React and Flask." }
+    { role: "Software Engineering Intern", org: "Capital One · Multicard Acquisition", when: "Jun – Aug 2026", d: "Built a greenfield autonomous analytics pipeline on Snowflake. Return offer for Summer 2027." },
+    { role: "Software & Product Engineering Intern", org: "Elysian Wealth Ventures (via PVC)", when: "Jan 2026 – present", d: "On-device K-1 OCR, a full-stack extraction tool, and a privacy-first portfolio assistant." },
+    { role: "Undergraduate VR Networking Researcher", org: "Purdue University · Meta-funded, under Prof. Sonia Fahmy", when: "Jun 2026 – present", d: "Built a Python and Unity simulator for multi-user adaptive streaming over WiFi to VR/XR users." },
+    { role: "Software Developer", org: "ESAP: Embedded Systems @ Purdue", when: "Current", d: "Working on 3D detection and collision-free path planning for the club's Wall-E robot." },
+    { role: "Software Engineer", org: "Purdue Undergraduate Rocket Propulsion Laboratory (PURPL)", when: "Aug – Dec 2025", d: "Built the telemetry data platform and moved 3 legacy apps to Docker." },
+    { role: "Co-Founder & Vice President", org: "CodeEdu", when: "Nov 2023 – Aug 2025", d: "Nonprofit that raised $30K+ and hosted 6 hackathons with 800+ participants." },
+    { role: "Software Engineering Intern", org: "Ziplyne", when: "May – Aug 2023", d: "Built financial data visualization tools in React and Flask." }
   ];
 
   const STACK = {
@@ -216,7 +216,7 @@
   if (location.hash && PROJECTS.some(p => "#" + p.id === location.hash)) setTimeout(() => openProject(location.hash.slice(1)), 300);
 
   // ---- timeline / stack / links ----
-  $("#timeline").innerHTML = TIMELINE.map(x => `<li class="tl reveal"><span class="when">${esc(x.when)}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`).join("");
+  $("#timeline").innerHTML = TIMELINE.map(x => `<li class="tl reveal"><span class="when">${esc(x.when)}</span><h3>${esc(x.role)}</h3><span class="org">${esc(x.org)}</span><p>${esc(x.d)}</p></li>`).join("");
   $("#stack").innerHTML = Object.entries(STACK).map(([k, v]) => `<div class="card"><h3>${esc(k)}</h3><ul class="pills">${v.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join("");
   const linkItems = [
     ["GitHub", LINKS.github], ["LinkedIn", LINKS.linkedin],
