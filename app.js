@@ -3,10 +3,13 @@
   // ---- Edit these ----
   const LINKS = {
     github: "https://github.com/AdiKalavala24",
-    linkedin: "",          // e.g. "https://www.linkedin.com/in/your-handle"
-    email: "",             // optional, e.g. "you@example.com"
-    resume: ""             // e.g. "assets/Resume_Aditya_Kalavala.pdf"
+    linkedin: "https://www.linkedin.com/in/adi-kalavala/",
+    email: "2reachadi@gmail.com",
+    resume: "assets/Resume_Aditya_Kalavala.pdf"
   };
+
+  // Paste the API URL printed by `sam deploy` (see analytics/README.md). Empty = tracking off.
+  const ANALYTICS_URL = "";
 
   const PROJECTS = [
     {
@@ -29,7 +32,9 @@
       facts: [
         "Adaptive dispatcher moves between questions, video, a voice tutor, tracing, speaking practice, story missions and 3D games.",
         "Camera-based affect detection reads emotion and distraction on-device via a custom native MediaPipe module.",
-        "Gemini generates practice lessons and parent debriefs, with a fail-soft fallback to a hardcoded curriculum.",
+        "A content-derivation engine generates 5 teaching methods per skill node across 100 nodes and 20 curriculum paths from sparse authored content.",
+        "A queue-based controller switches methods mid-lesson without interrupting an active question, and guards against stale sensor readings.",
+        "Gemini output is Zod-schema-gated with a fail-soft fallback, so the app stays fully functional offline with no API key.",
         "Tested with positive results; not on the App Store yet."
       ],
       links: [["Source", "https://github.com/AdiKalavala24/chiron"]]
@@ -65,10 +70,12 @@
       blurb: "Greenfield Python pipeline where Claude Code plans SQL, runs it on Snowflake and writes up the analysis, built on the Multicard Acquisition team.",
       stack: ["Python", "Snowflake", "SQL", "Claude Code"],
       facts: [
-        "Queried 308M+ records and produced executive-level analysis from an autonomous plan-execute loop.",
+        "Cut multi-day risk/performance analysis to a single run; the pipeline queried 308M+ records.",
+        "Analyzed 542K+ accounts and showed utilization, not card migration, was the true driver of attrition.",
         "Studied how customer risk and performance differ when an applicant already holds a card.",
-        "Wrote a 21-file multi-CTE SQL pipeline over a 291-column schema, using a difference-in-differences framing.",
-        "Traced and fixed a NULL-filter bug that was silently skewing results."
+        "Designed a 21-file multi-CTE SQL pipeline over a 291-column schema.",
+        "Traced and fixed a missing NULL filter that gave 7.6% of non-primary accounts spurious spend.",
+        "Also built an AI chatbot with an in-app dashboard to modernize cardholder onboarding."
       ],
       note: "Internal work, so no public code.",
       links: []
@@ -90,8 +97,8 @@
       blurb: "Post-test data regression web app for Purdue's Undergraduate Rocket Propulsion Laboratory.",
       stack: ["React", "TypeScript", "Flask", "PostgreSQL", "Docker"],
       facts: [
-        "Full-stack telemetry platform for analyzing engine test data after each firing.",
-        "Containerized and migrated the stack to Docker."
+        "Architected a full-stack data platform (React, Python, SQL) ingesting 10,000+ points/sec at 99.9% integrity.",
+        "Migrated 3 legacy apps to Docker, cutting deployment time 75% and speeding analysis 30% for 50+ users."
       ],
       links: []
     },
@@ -111,7 +118,7 @@
       blurb: "Nonprofit making STEM education free and global through hackathons and online classes.",
       stack: ["Hackathons", "Teaching", "Operations", "Fundraising"],
       facts: [
-        "Hosted 5+ local, global and online hackathons: 800+ participants and 50+ judges.",
+        "Hosted 6 hackathons with 800+ international participants and 50+ judges.",
         "Instructors have run 15+ free online classes in CS, programming, geometry and school subjects.",
         "Network spans 10 countries, including China, Thailand, India, South Africa and Germany.",
         "Raised over $30,000 in donations for student collaboration, tech resources and events.",
@@ -122,12 +129,13 @@
   ];
 
   const TIMELINE = [
-    { t: "Capital One", when: "Summer 2026", d: "Multicard Acquisition team. Built a greenfield autonomous analytics pipeline on Snowflake. Return offer for Summer 2027." },
-    { t: "Purdue Venture Consulting", when: "Technology Consultant", d: "Led an AI engagement for Elysian Wealth Ventures: K-1 document pipelines, a portfolio assistant and a privacy-first architecture proposal." },
-    { t: "VR networking research", when: "Purdue", d: "Undergraduate research with Prof. Sonia Fahmy on Meta-funded work in VR networking." },
+    { t: "Capital One", when: "Jun – Aug 2026", d: "Software engineering intern on Multicard Acquisition. Built a greenfield autonomous analytics pipeline on Snowflake. Return offer for Summer 2027." },
+    { t: "Elysian Wealth Ventures (via PVC)", when: "Jan 2026 – present", d: "Software & product engineering. On-device K-1 OCR, a full-stack extraction tool, and a privacy-first portfolio assistant." },
+    { t: "VR networking research", when: "Jun 2026 – present", d: "Meta-funded research under Prof. Sonia Fahmy: a Python and Unity simulator for multi-user adaptive streaming over WiFi to VR/XR users." },
     { t: "ESAP: Embedded Systems @ Purdue", when: "Software Developer", d: "Working on 3D detection and collision-free path planning for the club's Wall-E robot." },
-    { t: "CodeEdu", when: "Co-founder · VP", d: "Runs international teachers and advisors for a nonprofit with 800+ hackathon participants." },
-    { t: "Teaching", when: "Before college", d: "Coding instructor at theCoderSchool, math tutor at Mathnasium, swim instructor." }
+    { t: "PURPL", when: "Aug – Dec 2025", d: "Software engineer at Purdue's rocket propulsion lab. Built the telemetry data platform and moved 3 legacy apps to Docker." },
+    { t: "CodeEdu", when: "Nov 2023 – Aug 2025", d: "Co-founder and VP of a nonprofit that raised $30K+ and hosted 6 hackathons with 800+ participants." },
+    { t: "Ziplyne", when: "May – Aug 2023", d: "Software engineering intern building financial data visualization tools in React and Flask." }
   ];
 
   const STACK = {
@@ -197,6 +205,7 @@
       ${p.note ? `<p class="note">${esc(p.note)}</p>` : ""}
       <ul class="pills">${p.stack.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
       ${p.links.length ? `<div class="row">${p.links.map(([l, u], i) => `<a class="btn ${i === 0 ? "primary" : ""}" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>` : ""}`;
+    track("project_open", id);
     if (!modal.open) modal.showModal();
     history.replaceState(null, "", "#" + id);
   }
@@ -314,6 +323,21 @@
   });
   plist.addEventListener("click", e => { const li = e.target.closest("li[data-i]"); if (li) run(+li.dataset.i); });
   pal.addEventListener("click", e => { if (e.target === pal) pal.close(); });
+
+  // ---- anonymous click counts (no cookies, no IPs, honors Do Not Track) ----
+  const optOut = navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true;
+  const ref = ((new URLSearchParams(location.search).get("ref") || "direct").toLowerCase().replace(/[^a-z0-9_-]/g, "")).slice(0, 24) || "direct";
+  function track(e, t = "") {
+    if (!ANALYTICS_URL || optOut) return;
+    try { navigator.sendBeacon(ANALYTICS_URL, JSON.stringify({ e, t, r: ref })); } catch (_) {}
+  }
+  track("pageview");
+  document.addEventListener("click", ev => {
+    const a = ev.target.closest("a[href]"); if (!a) return;
+    if (a.id === "resume-link" || a.getAttribute("href") === LINKS.resume) return track("resume_click");
+    if (a.hostname && a.hostname !== location.hostname) track("link_click", a.hostname + (a.textContent.trim().split(/\s+/)[0] ? ":" + a.textContent.trim().split(/\s+/)[0] : ""));
+  });
+  window.__track = track;
 
   // ---- particle field ----
   const cv = $("#bg"), ctx = cv.getContext("2d");

@@ -1,0 +1,63 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Anonymous click counter for adikalavala24.github.io
+
+Parameters:
+  SiteOrigin:
+    Type: String
+    Default: https://adikalavala24.github.io
+
+Resources:
+  Counts:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins:
+          - !Ref SiteOrigin
+        AllowMethods:
+          - POST
+        AllowHeaders:
+          - content-type
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 20
+        ThrottlingRateLimit: 5
+
+  Collect:
+    Type: AWS::Serverless::Function
+    Properties:
+      Runtime: python3.12
+      Handler: collect.handler
+      CodeUri: lambda/
+      MemorySize: 128
+      Timeout: 5
+      ReservedConcurrentExecutions: 5
+      Environment:
+        Variables:
+          TABLE: !Ref Counts
+      Policies:
+        - DynamoDBCrudPolicy:
+            TableName: !Ref Counts
+      Events:
+        Post:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Api
+            Path: /c
+            Method: POST
+
+Outputs:
+  CollectUrl:
+    Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com/c"
+  TableName:
+    Value: !Ref Counts
