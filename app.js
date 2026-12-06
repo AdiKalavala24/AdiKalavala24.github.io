@@ -394,7 +394,7 @@
       if (!v) return "usage: theme <" + Object.keys(COLORS).join("|") + "|#hex>";
       return setAccent(COLORS[v] || v) ? "accent set to " + accent : "unknown colour: " + v;
     },
-    neofetch: () => "aditya@purdue\n-------------\nos:     human 2028\nshell:  curiosity\nlangs:  python, typescript, swift\nfocus:  llm agents, mobile, full-stack\ntheme:  " + accent,
+    neofetch: () => "aditya@purdue\n-------------\nos:     human\nshell:  curiosity\nlangs:  python, typescript, swift\nfocus:  llm agents, mobile, full-stack\ntheme:  " + accent,
     clear: () => { term.textContent = ""; return ""; },
     secrets: () => "you found it. hidden commands:\n" + Object.keys(JOKES).join("  ")
   };
