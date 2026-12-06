@@ -317,7 +317,7 @@
   const JOKES = {
     sudo: "nice try. you are not in the sudoers file. this incident will be reported (to nobody).",
     rm: "permission denied. my resume stays.",
-    vim: "you are in vim now. there is no way out. (:q! does nothing here.)",
+    vim: "you are in vim now. to leave, type :q (good luck).",
     emacs: "emacs needs three pinkies and a pot of coffee. none available.",
     exit: "there is no escape. (try scrolling down.)",
     ping: "pong. 64 bytes from aditya: time=0.1ms (it is a div, it is close).",
@@ -370,8 +370,23 @@
     },
     neofetch: () => "aditya@purdue\n-------------\nos:     human 2028\nshell:  curiosity\nlangs:  python, typescript, swift\nfocus:  llm agents, mobile, full-stack\ntheme:  " + accent,
     clear: () => { term.textContent = ""; return ""; },
-    secrets: () => "you found it. hidden commands:\n" + Object.keys(JOKES).join("  ")
+    secrets: () => "you found it. hidden commands:\n" + Object.keys(JOKES).join("  ") + "\nplus: vim, then try :q (also :q!  :wq  :x  :w)"
   };
+  let inVim = false, vimTries = 0;
+  const VIM_FAILS = [
+    "E37: No write since last change (add ! to override)",
+    "E45: 'readonly' option is set. nice try.",
+    "E212: can't open file for writing. this site is read-only, like prod on a friday.",
+    "you pressed :q again. vim pressed nothing. vim wins.",
+    "E492: not an editor command. (it is. it just does not like you.)"
+  ];
+  function vimCmd(c) {
+    if (!inVim) return "E492: not an editor command: " + c + " (you have to be in vim first. try `vim`.)";
+    if (![":q", ":q!", ":wq", ":x", ":w", ":qa", ":qa!", ":wq!"].includes(c)) return "E492: not an editor command: " + c;
+    if (c === ":w") return "written: 0 lines. you did nothing, and vim noticed.";
+    if (++vimTries >= 5) { inVim = false; vimTries = 0; return "...fine. vim lets you go this time. you are out. do not tell anyone."; }
+    return VIM_FAILS[vimTries - 1] + "  (" + (5 - vimTries) + " more tries)";
+  }
   const NAMES = [...new Set([...Object.keys(CMDS), ...Object.keys(JOKES)])].filter(n => n !== "secrets").sort();
   print("hi, i'm aditya. type `help`.");
   tin.addEventListener("keydown", e => {
@@ -382,8 +397,9 @@
       print("$ " + raw);
       const [cmd, ...args] = raw.split(/\s+/), c = cmd.toLowerCase();
       let out;
-      if (CMDS[c]) out = CMDS[c](args);
-      else if (c in JOKES) out = typeof JOKES[c] === "function" ? JOKES[c]() : JOKES[c];
+      if (c.startsWith(":")) out = vimCmd(c);
+      else if (CMDS[c]) out = CMDS[c](args);
+      else if (c in JOKES) { out = typeof JOKES[c] === "function" ? JOKES[c]() : JOKES[c]; if (c === "vim") { inVim = true; vimTries = 0; } }
       else if (c.startsWith("./") || c.startsWith("cd")) out = "this is a tiny shell. try `ls`.";
       else out = "command not found: " + cmd + " (try help)";
       if (out) print(out);
