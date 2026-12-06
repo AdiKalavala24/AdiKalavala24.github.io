@@ -305,7 +305,13 @@
   setAccent(accent);
 
   // brand: smooth scroll to the very top, keep the URL clean
-  $(".brand").addEventListener("click", e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); history.replaceState(null, "", location.pathname); });
+  try { history.scrollRestoration = "manual"; } catch (_) {}
+  $(".brand").addEventListener("click", e => {
+    e.preventDefault();
+    history.replaceState(null, "", location.pathname);
+    scrollTo({ top: 0, behavior: "instant" });
+    location.reload();
+  });
 
   // ---- terminal ----
   const term = $("#term"), tin = $("#term-input");
@@ -353,7 +359,7 @@
   };
   const CMDS = {
     help: () => "help  whoami  ls  cat <file|project>  open <project|github|linkedin|resume>\nprojects  stack  now  contact  email  github  linkedin  resume\ntheme <colour|#hex>  date  pwd  echo  history  neofetch  clear\n(tab completes, up/down for history. try a few weird ones.)",
-    whoami: () => "aditya kalavala\ncs & ai @ purdue, class of 2028\nco-founder, codeedu",
+    whoami: () => "aditya kalavala\ncs & ai @ purdue\nco-founder, codeedu",
     pwd: () => "/home/aditya",
     date: () => new Date().toString().split(" GMT")[0],
     echo: a => a.join(" "),
