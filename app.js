@@ -66,6 +66,17 @@
       links: [["Source", "https://github.com/AdiKalavala24/forkbench"], ["Project page", "https://adikalavala24.github.io/forkbench/"]]
     },
     {
+      id: "qrs", name: "Quantum portfolio app", tag: "QRS Hackathon 2026", cats: ["Full-Stack"],
+      blurb: "Portfolio management app that runs its calculations on quantum computers from Quantum Research Sciences.",
+      stack: ["Python", "yfinance", "pandas", "NumPy", "Quantum computing"],
+      facts: [
+        "Pulled market data with yfinance and computed financial metrics with pandas and NumPy.",
+        "Ran the portfolio calculations on QRS quantum hardware.",
+        "Qualified for the Quantum Software Store, where it is slated to go operational."
+      ],
+      links: []
+    },
+    {
       id: "capone", name: "Claude Code analytics agent", tag: "Capital One · Summer 2026", cats: ["AI & Agents", "Full-Stack"],
       blurb: "Autonomous Python pipeline where Claude Code agents, using custom skills, navigate SQL schemas and validate their own output against Snowflake.",
       stack: ["Python", "Claude Code", "LLM tooling", "Snowflake", "SQL"],
@@ -127,12 +138,13 @@
   ];
 
   const TIMELINE = [
+    { role: "Software Developer", org: "ESAP: Embedded Systems @ Purdue", when: "Aug 2026 – Present", d: "Working on 3D detection and collision-free path planning for the club's Wall-E robot." },
+    { role: "Undergraduate Research Assistant", org: "Purdue University · AR/VR networking & computer vision, under Prof. Sonia Fahmy", when: "Aug 2026 – Present", d: "Built a Python and Unity simulator for multi-user adaptive streaming over WiFi to VR/XR users. Meta-funded." },
     { role: "Software Engineering Intern", org: "Capital One", when: "Jun – Aug 2026", d: "Built an autonomous pipeline where Claude Code agents navigate SQL schemas and validate output, plus an AI chatbot with an in-app dashboard." },
-    { role: "Software & Product Engineering Intern", org: "Elysian Wealth Ventures", when: "Jan 2026 – Present", d: "Built an on-device OCR pipeline (Flutter, Swift, Apple Vision), a FastAPI and React extraction tool, and an LLM portfolio assistant." },
-    { role: "Undergraduate VR Networking Researcher", org: "Purdue University · Meta-funded, under Prof. Sonia Fahmy", when: "Jun 2026 – Present", d: "Built a Python and Unity simulator for multi-user adaptive streaming over WiFi to VR/XR users." },
-    { role: "Software Developer", org: "ESAP: Embedded Systems @ Purdue", when: "Present", d: "Working on 3D detection and collision-free path planning for the club's Wall-E robot." },
+    { role: "Software & Product Engineering Intern", org: "Elysian Wealth Ventures", when: "Feb 2026 – Present", d: "Built an on-device OCR pipeline (Flutter, Swift, Apple Vision), a FastAPI and React extraction tool, and an LLM portfolio assistant." },
+    { role: "Software Developer", org: "Google Developers Group · Purdue", when: "Oct 2025 – May 2026", d: "Worked on an AI-driven scheduling platform that tracks real-time course availability, forecasts seat openings and recommends course alternatives." },
     { role: "Software Engineer", org: "Purdue Undergraduate Rocket Propulsion Laboratory (PURPL)", when: "Aug – Dec 2025", d: "Built a full-stack telemetry platform and moved 3 legacy apps to Docker." },
-    { role: "Co-Founder & Vice President", org: "CodeEdu", when: "Nov 2023 – Aug 2025", d: "Nonprofit that raised $30K+ and hosted 6 hackathons with 800+ participants." },
+    { role: "Co-Founder & Vice President", org: "CodeEdu", when: "Nov 2023 – Present", d: "Nonprofit that raised $30K+ and hosted 6 hackathons with 800+ participants." },
     { role: "Software Engineering Intern", org: "Ziplyne", when: "May – Aug 2023", d: "Built financial data visualization tools in React and Flask." }
   ];
 
