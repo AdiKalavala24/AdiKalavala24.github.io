@@ -87,7 +87,7 @@ h2 { font-size: clamp(30px, 5vw, 52px); letter-spacing: -.03em; margin: 0 0 14px
 .term-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--muted); }
 .term-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
 .term-bar span { margin-left: 8px; }
-#term { margin: 0; padding: 14px; height: 230px; overflow-y: auto; overscroll-behavior: contain; white-space: pre-wrap; color: #cbd5e1; }
+#term { margin: 0; padding: 14px; height: 300px; overflow-y: auto; overscroll-behavior: contain; white-space: pre-wrap; color: #cbd5e1; }
 .term-in { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); }
 .term-in span { color: var(--accent); }
 .term-in input { flex: 1; background: none; border: 0; color: var(--text); font: inherit; outline: none; }
