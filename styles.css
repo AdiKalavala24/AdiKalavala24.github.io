@@ -184,3 +184,12 @@ dialog::backdrop { background: rgba(5, 8, 18, .72); backdrop-filter: blur(4px); 
 .p-row { display: flex; gap: 8px; margin-top: 12px; }
 #p-custom { width: 44px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: none; cursor: pointer; }
 #p-hex { flex: 1; min-width: 0; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; font: 13px var(--mono); }
+
+/* toolbox: spec-sheet rows that match the timeline */
+.stack { display: block; border-top: 1px solid var(--line); margin-top: 28px; }
+.trow { display: grid; grid-template-columns: 210px 1fr; gap: 12px 32px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.stack h3.x, .trow h3 { margin: 2px 0 0; font-size: 22px; letter-spacing: -.02em; font-weight: 600; color: var(--text); }
+.trow .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.trow .pills li { font-family: var(--mono); font-size: 13px; padding: 5px 13px; cursor: default; transition: border-color .2s, color .2s, transform .15s; }
+.trow .pills li:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+@media (max-width: 860px) { .trow { grid-template-columns: 1fr; } }

@@ -229,7 +229,7 @@
 
   // ---- timeline / stack / links ----
   $("#timeline").innerHTML = TIMELINE.map(x => `<li class="tl reveal"><span class="when">${esc(x.when)}</span><h3>${esc(x.role)}</h3><span class="org">${esc(x.org)}</span><p>${esc(x.d)}</p></li>`).join("");
-  $("#stack-grid").innerHTML = Object.entries(STACK).map(([k, v]) => `<div class="card"><h3>${esc(k)}</h3><ul class="pills">${v.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join("");
+  $("#stack-grid").innerHTML = Object.entries(STACK).map(([k, v]) => `<div class="trow"><h3>${esc(k)}</h3><ul class="pills">${v.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join("");
   const linkItems = [
     ["GitHub", LINKS.github], ["LinkedIn", LINKS.linkedin],
     [LINKS.email, LINKS.email && "mailto:" + LINKS.email], ["Résumé", LINKS.resume]
@@ -286,10 +286,16 @@
   const cycle = () => setAccent(SWATCHES[(Math.max(0, SWATCHES.indexOf(accent)) + 1) % 8]);
   function openPicker() { picker.hidden = false; abtn.setAttribute("aria-expanded", "true"); setAccent(accent); }
   function closePicker() { picker.hidden = true; abtn.setAttribute("aria-expanded", "false"); }
-  let clickTimer = 0;
+  let baseAccent = accent, lastClick = 0;
   abtn.addEventListener("click", () => {
-    if (clickTimer) { clearTimeout(clickTimer); clickTimer = 0; picker.hidden ? openPicker() : closePicker(); }
-    else clickTimer = setTimeout(() => { clickTimer = 0; cycle(); }, 260);
+    const now = Date.now();
+    if (now - lastClick > 700) baseAccent = accent;   // remember the colour before a click or double-click
+    lastClick = now;
+    cycle();
+  });
+  abtn.addEventListener("dblclick", () => {
+    setAccent(baseAccent);                            // undo the two cycles from the double-click
+    picker.hidden ? openPicker() : closePicker();
   });
   picker.addEventListener("click", e => { const b = e.target.closest(".sw"); if (b) setAccent(b.dataset.c); });
   $("#p-custom").addEventListener("input", e => setAccent(e.target.value));
@@ -313,7 +319,21 @@
   const findProject = q => PROJECTS.find(p => p.id === q || p.name.toLowerCase() === q || p.name.toLowerCase().replace(/\s+/g, "-") === q);
   const open = url => { if (url) window.open(url, "_blank", "noopener"); return url ? "opening…" : "no link set."; };
   const history_ = []; let hpos = 0;
-  const FORTUNES = ["a merge conflict is in your future.", "the bug is in the code you did not write.", "you will ship on a friday and it will be fine.", "your next idea needs one more cache.", "todays outage is tomorrows postmortem."];
+  const FORTUNES = [
+    "a merge conflict is in your future.", "the bug is in the code you did not write.", "you will ship on a friday and it will be fine.",
+    "your next idea needs one more cache.", "today's outage is tomorrow's postmortem.", "the tests pass. be suspicious.",
+    "you will soon rename a variable and feel joy.", "off-by-one errors are the universe keeping you humble.", "a stranger will approve your pull request without reading it.",
+    "the answer is in the logs. the logs are in another region.", "you will finally understand recursion. see: recursion.", "your side project will find its first user. it will be you.",
+    "there is no bug, only undocumented features.", "the cloud is just someone else's computer, on fire.", "a slow query shall be revealed to you, and it is yours.",
+    "you will delete the wrong branch. git reflog will save you.", "good things come to those who commit often.", "a wild null pointer appears.",
+    "it works on my machine. ship my machine.", "the deadline is a suggestion. the demo is not.", "somewhere, a semicolon is missing you.",
+    "you will be asked to estimate this. say two weeks.", "your lucky number is 404. (not found.)"
+  ];
+  let fortuneBag = [];
+  const nextFortune = () => {
+    if (!fortuneBag.length) { fortuneBag = FORTUNES.map(f => [Math.random(), f]).sort((x, y) => x[0] - y[0]).map(x => x[1]); }
+    return fortuneBag.pop();
+  };
   const JOKES = {
     sudo: "nice try. you are not in the sudoers file. this incident will be reported (to nobody).",
     rm: "permission denied. my resume stays.",
@@ -322,14 +342,14 @@
     exit: "there is no escape. (try scrolling down.)",
     ping: "pong. 64 bytes from aditya: time=0.1ms (it is a div, it is close).",
     hello: "hello, world.",
-    hi: "hello, world.",
+    hi: "bye, world.",
     coffee: "418: i am a teapot.",
     hack: "accessing mainframe… just kidding. this is a static page on github pages.",
     matrix: "red pill or blue pill? the accent button has 18 more colours.",
     git: "git blame says it was me. git push --force says please do not.",
     python: "python: import antigravity (not installed here).",
     npm: "npm install: 1,204 packages. this site has zero dependencies.",
-    fortune: () => FORTUNES[Math.floor(Math.random() * FORTUNES.length)]
+    fortune: () => nextFortune()
   };
   const CMDS = {
     help: () => "help  whoami  ls  cat <file|project>  open <project|github|linkedin|resume>\nprojects  stack  now  contact  email  github  linkedin  resume\ntheme <colour|#hex>  date  pwd  echo  history  neofetch  clear\n(tab completes, up/down for history. try a few weird ones.)",
@@ -372,6 +392,8 @@
     clear: () => { term.textContent = ""; return ""; },
     secrets: () => "you found it. hidden commands:\n" + Object.keys(JOKES).join("  ") + "\nplus: vim, then try :q (also :q!  :wq  :x  :w)"
   };
+  const NAUGHTY = new Set(["damn", "crap", "hell", "ass", "shit", "fuck", "bitch", "stupid", "idiot", "dumb"]);
+  const isNaughty = raw => raw.toLowerCase().split(/[^a-z]+/).some(w => NAUGHTY.has(w));
   let inVim = false, vimTries = 0;
   const VIM_FAILS = [
     "E37: No write since last change (add ! to override)",
@@ -397,7 +419,8 @@
       print("$ " + raw);
       const [cmd, ...args] = raw.split(/\s+/), c = cmd.toLowerCase();
       let out;
-      if (c.startsWith(":")) out = vimCmd(c);
+      if (isNaughty(raw)) out = "that's not very nice.";
+      else if (c.startsWith(":")) out = vimCmd(c);
       else if (CMDS[c]) out = CMDS[c](args);
       else if (c in JOKES) { out = typeof JOKES[c] === "function" ? JOKES[c]() : JOKES[c]; if (c === "vim") { inVim = true; vimTries = 0; } }
       else if (c.startsWith("./") || c.startsWith("cd")) out = "this is a tiny shell. try `ls`.";
