@@ -40,14 +40,14 @@
       links: [["Source", "https://github.com/AdiKalavala24/chiron"]]
     },
     {
-      id: "k1", name: "K-1 Scanner", tag: "Document AI for a wealth-management client", cats: ["Data & Docs", "Mobile"],
+      id: "k1", name: "K-1 Scanner", tag: "Document AI for a wealth-management client", cats: ["AI & Agents", "Mobile"],
       blurb: "On-device OCR that extracts fields from tax K-1s. Built through Purdue Venture Consulting and now used on real forms at a tax advisory firm.",
       stack: ["Flutter", "Swift", "Apple Vision", "FastAPI", "React", "Tesseract"],
       facts: [
         "iOS scanner runs fully on-device with Apple Vision, keeping client documents private by design.",
         "A second pipeline (FastAPI, React, Tesseract) handled the server-side route; the team compared both architectures.",
         "Extracted all fields correctly on real K-1s and replaced hours of manual entry.",
-        "Same engagement produced a conversational portfolio assistant and a phased AI architecture proposal."
+        "The same engagement produced an LLM-powered portfolio assistant with a privacy-first design."
       ],
       note: "Client work, so the code is private.",
       links: []
@@ -66,16 +66,14 @@
       links: [["Source", "https://github.com/AdiKalavala24/forkbench"], ["Project page", "https://adikalavala24.github.io/forkbench/"]]
     },
     {
-      id: "capone", name: "Autonomous analytics pipeline", tag: "Capital One · Summer 2026", cats: ["Data & Docs", "AI & Agents"],
-      blurb: "Greenfield Python pipeline where Claude Code plans SQL, runs it on Snowflake and writes up the analysis, built on the Multicard Acquisition team.",
-      stack: ["Python", "Snowflake", "SQL", "Claude Code"],
+      id: "capone", name: "Claude Code analytics agent", tag: "Capital One · Summer 2026", cats: ["AI & Agents", "Full-Stack"],
+      blurb: "Autonomous Python pipeline where Claude Code agents, using custom skills, navigate SQL schemas and validate their own output against Snowflake.",
+      stack: ["Python", "Claude Code", "LLM tooling", "Snowflake", "SQL"],
       facts: [
-        "Cut multi-day risk/performance analysis to a single run; the pipeline queried 308M+ records.",
-        "Analyzed 542K+ accounts and showed utilization, not card migration, was the true driver of attrition.",
-        "Studied how customer risk and performance differ when an applicant already holds a card.",
-        "Designed a 21-file multi-CTE SQL pipeline over a 291-column schema.",
-        "Traced and fixed a missing NULL filter that gave 7.6% of non-primary accounts spurious spend.",
-        "Also built an AI chatbot with an in-app dashboard to modernize cardholder onboarding."
+        "Custom Claude Code skills let the agent plan queries, run them and check results without hand-holding.",
+        "Cut multi-day analysis down to a single automated run.",
+        "Also built an AI chatbot with an in-app dashboard that turns pipeline outputs into interactive visualizations.",
+        "Greenfield build, from scratch."
       ],
       note: "Internal work, so no public code.",
       links: []
@@ -93,7 +91,7 @@
       links: []
     },
     {
-      id: "purpl", name: "PURPL telemetry", tag: "Purdue rocket propulsion lab", cats: ["Full-Stack", "Data & Docs"],
+      id: "purpl", name: "PURPL telemetry", tag: "Purdue rocket propulsion lab", cats: ["Full-Stack"],
       blurb: "Post-test data regression web app for Purdue's Undergraduate Rocket Propulsion Laboratory.",
       stack: ["React", "TypeScript", "Flask", "PostgreSQL", "Docker"],
       facts: [
@@ -129,20 +127,20 @@
   ];
 
   const TIMELINE = [
-    { role: "Software Engineering Intern", org: "Capital One · Multicard Acquisition", when: "Jun – Aug 2026", d: "Built a greenfield autonomous analytics pipeline on Snowflake. Return offer for Summer 2027." },
-    { role: "Software & Product Engineering Intern", org: "Elysian Wealth Ventures (via PVC)", when: "Jan 2026 – present", d: "On-device K-1 OCR, a full-stack extraction tool, and a privacy-first portfolio assistant." },
-    { role: "Undergraduate VR Networking Researcher", org: "Purdue University · Meta-funded, under Prof. Sonia Fahmy", when: "Jun 2026 – present", d: "Built a Python and Unity simulator for multi-user adaptive streaming over WiFi to VR/XR users." },
-    { role: "Software Developer", org: "ESAP: Embedded Systems @ Purdue", when: "Current", d: "Working on 3D detection and collision-free path planning for the club's Wall-E robot." },
-    { role: "Software Engineer", org: "Purdue Undergraduate Rocket Propulsion Laboratory (PURPL)", when: "Aug – Dec 2025", d: "Built the telemetry data platform and moved 3 legacy apps to Docker." },
+    { role: "Software Engineering Intern", org: "Capital One", when: "Jun – Aug 2026", d: "Built an autonomous pipeline where Claude Code agents navigate SQL schemas and validate output, plus an AI chatbot with an in-app dashboard." },
+    { role: "Software & Product Engineering Intern", org: "Elysian Wealth Ventures", when: "Jan 2026 – Present", d: "Built an on-device OCR pipeline (Flutter, Swift, Apple Vision), a FastAPI and React extraction tool, and an LLM portfolio assistant." },
+    { role: "Undergraduate VR Networking Researcher", org: "Purdue University · Meta-funded, under Prof. Sonia Fahmy", when: "Jun 2026 – Present", d: "Built a Python and Unity simulator for multi-user adaptive streaming over WiFi to VR/XR users." },
+    { role: "Software Developer", org: "ESAP: Embedded Systems @ Purdue", when: "Present", d: "Working on 3D detection and collision-free path planning for the club's Wall-E robot." },
+    { role: "Software Engineer", org: "Purdue Undergraduate Rocket Propulsion Laboratory (PURPL)", when: "Aug – Dec 2025", d: "Built a full-stack telemetry platform and moved 3 legacy apps to Docker." },
     { role: "Co-Founder & Vice President", org: "CodeEdu", when: "Nov 2023 – Aug 2025", d: "Nonprofit that raised $30K+ and hosted 6 hackathons with 800+ participants." },
     { role: "Software Engineering Intern", org: "Ziplyne", when: "May – Aug 2023", d: "Built financial data visualization tools in React and Flask." }
   ];
 
   const STACK = {
-    "languages": ["Python", "TypeScript", "JavaScript", "Swift", "SQL"],
-    "frameworks": ["React", "Next.js", "React Native / Expo", "FastAPI", "Flask"],
-    "ai / ml": ["Anthropic · OpenAI · Gemini APIs", "Pydantic-AI", "MediaPipe", "Tesseract · PaddleOCR", "TFLite"],
-    "infra": ["Docker", "PostgreSQL", "Snowflake", "Git · GitHub Actions"]
+    "Languages": ["Python", "TypeScript", "JavaScript", "Swift", "Java", "C/C++", "SQL"],
+    "Frameworks": ["React", "Next.js", "React Native", "Expo", "FastAPI", "Flask"],
+    "AI / ML": ["Anthropic API", "OpenAI API", "Gemini API", "Pydantic-AI", "PyTorch", "TensorFlow", "scikit-learn", "MediaPipe"],
+    "Infra & Tools": ["Docker", "Kubernetes", "AWS", "PostgreSQL", "Git / GitHub"]
   };
 
   const $ = (s, el = document) => el.querySelector(s);
@@ -195,6 +193,8 @@
 
   // modal
   const modal = $("#modal");
+  const lockEl = document.documentElement;
+  const unlock = () => { if (!$("dialog[open]")) lockEl.classList.remove("lock"); };
   function openProject(id) {
     const p = PROJECTS.find(x => x.id === id); if (!p) return;
     $("#m-body").innerHTML = `
@@ -206,23 +206,23 @@
       <ul class="pills">${p.stack.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
       ${p.links.length ? `<div class="row">${p.links.map(([l, u], i) => `<a class="btn ${i === 0 ? "primary" : ""}" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("")}</div>` : ""}`;
     track("project_open", id);
-    if (!modal.open) modal.showModal();
+    if (!modal.open) { lockEl.classList.add("lock"); modal.showModal(); }
     history.replaceState(null, "", "#" + id);
   }
   grid.addEventListener("click", e => { const c = e.target.closest(".proj"); if (c) openProject(c.dataset.id); });
   modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
-  modal.addEventListener("close", () => history.replaceState(null, "", location.pathname));
+  modal.addEventListener("close", () => { history.replaceState(null, "", location.pathname); unlock(); });
   document.addEventListener("click", e => { const a = e.target.closest("[data-open]"); if (a) { e.preventDefault(); openProject(a.dataset.open); } });
   if (location.hash && PROJECTS.some(p => "#" + p.id === location.hash)) setTimeout(() => openProject(location.hash.slice(1)), 300);
 
   // ---- timeline / stack / links ----
   $("#timeline").innerHTML = TIMELINE.map(x => `<li class="tl reveal"><span class="when">${esc(x.when)}</span><h3>${esc(x.role)}</h3><span class="org">${esc(x.org)}</span><p>${esc(x.d)}</p></li>`).join("");
-  $("#stack").innerHTML = Object.entries(STACK).map(([k, v]) => `<div class="card"><h3>${esc(k)}</h3><ul class="pills">${v.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join("");
+  $("#stack-grid").innerHTML = Object.entries(STACK).map(([k, v]) => `<div class="card"><h3>${esc(k)}</h3><ul class="pills">${v.map(s => `<li>${esc(s)}</li>`).join("")}</ul></div>`).join("");
   const linkItems = [
     ["GitHub", LINKS.github], ["LinkedIn", LINKS.linkedin],
-    ["Email", LINKS.email && "mailto:" + LINKS.email], ["Résumé", LINKS.resume]
+    [LINKS.email, LINKS.email && "mailto:" + LINKS.email], ["Résumé", LINKS.resume]
   ].filter(x => x[1]);
-  $("#links").innerHTML = linkItems.map(([l, u], i) => `<a class="btn ${i === 0 ? "primary" : ""}" href="${esc(u)}" target="_blank" rel="noopener">${l} ↗</a>`).join("");
+  $("#links").innerHTML = linkItems.map(([l, u], i) => `<a class="btn ${i === 0 ? "primary" : ""}" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join("");
 
   // ---- reveal on scroll ----
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
@@ -232,14 +232,14 @@
   const cio = new IntersectionObserver(es => es.forEach(e => {
     if (!e.isIntersecting) return; cio.unobserve(e.target);
     const el = e.target, end = +el.dataset.count, suf = el.dataset.suffix || "";
-    if (reduced) { el.textContent = end + suf; return; }
+    if (reduced) { el.textContent = end.toLocaleString("en-US") + suf; return; }
     const t0 = performance.now();
-    (function tick(t) { const k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + (k === 1 ? suf : ""); if (k < 1) requestAnimationFrame(tick); })(t0);
+    (function tick(t) { const k = Math.min(1, (t - t0) / 1100); el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))).toLocaleString("en-US") + (k === 1 ? suf : ""); if (k < 1) requestAnimationFrame(tick); })(t0);
   }));
   $$("[data-count]").forEach(el => cio.observe(el));
 
   // ---- role rotator ----
-  const words = ["agentic systems", "document pipelines", "learning tools", "things that ship"];
+  const words = ["LLM agents", "mobile apps", "full-stack systems", "things that ship"];
   let wi = 0; const rot = $("#rotator");
   if (!reduced) setInterval(() => { wi = (wi + 1) % words.length; rot.style.opacity = 0; setTimeout(() => { rot.textContent = words[wi]; rot.style.opacity = 1; }, 220); }, 2600);
   rot.style.transition = "opacity .22s";
@@ -253,41 +253,137 @@
   }), { rootMargin: "-45% 0px -50% 0px" });
   secs.forEach(id => so.observe($("#" + id)));
 
-  // ---- accent switcher ----
-  const ACC = [["#22c55e", "#04210f"], ["#a78bfa", "#150b33"], ["#fbbf24", "#2a1d00"], ["#22d3ee", "#032630"], ["#fb7185", "#31060f"]];
-  let ai = +(sessionStorage.getItem("accent") || 0);
-  function setAccent(i) {
-    ai = (i + ACC.length) % ACC.length;
-    document.documentElement.style.setProperty("--accent", ACC[ai][0]);
-    document.documentElement.style.setProperty("--accent-ink", ACC[ai][1]);
-    try { sessionStorage.setItem("accent", ai); } catch (_) {}
-    window.__accent = ACC[ai][0];
+  // ---- accent: click cycles, double-click opens a colour picker ----
+  const SWATCHES = ["#22c55e", "#10b981", "#14b8a6", "#22d3ee", "#38bdf8", "#3b82f6", "#6366f1", "#a78bfa", "#d946ef", "#f472b6", "#fb7185", "#ef4444", "#f97316", "#fbbf24", "#eab308", "#a3e635", "#f8fafc", "#94a3b8"];
+  const inkFor = hex => { const n = parseInt(hex.slice(1), 16), l = (0.2126 * (n >> 16) + 0.7152 * ((n >> 8) & 255) + 0.0722 * (n & 255)) / 255; return l > 0.55 ? "#0b1020" : "#ffffff"; };
+  let accent = "#22c55e";
+  try { const v = sessionStorage.getItem("accent"); if (/^#[0-9a-f]{6}$/i.test(v || "")) accent = v; } catch (_) {}
+  function setAccent(hex) {
+    if (!/^#[0-9a-f]{6}$/i.test(hex)) return false;
+    accent = hex.toLowerCase();
+    document.documentElement.style.setProperty("--accent", accent);
+    document.documentElement.style.setProperty("--accent-ink", inkFor(accent));
+    try { sessionStorage.setItem("accent", accent); } catch (_) {}
+    window.__accent = accent;
+    const c = $("#p-custom"), h = $("#p-hex"); if (c) c.value = accent; if (h) h.value = accent;
+    $$(".sw").forEach(b => b.setAttribute("aria-pressed", b.dataset.c === accent));
+    return true;
   }
-  setAccent(ai);
-  $("#accent-btn").addEventListener("click", () => setAccent(ai + 1));
+  const picker = $("#picker"), abtn = $("#accent-btn");
+  picker.querySelector(".sw-grid").innerHTML = SWATCHES.map(c => `<button type="button" class="sw" data-c="${c}" style="background:${c}" aria-label="${c}" aria-pressed="false"></button>`).join("");
+  const cycle = () => setAccent(SWATCHES[(Math.max(0, SWATCHES.indexOf(accent)) + 1) % 8]);
+  function openPicker() { picker.hidden = false; abtn.setAttribute("aria-expanded", "true"); setAccent(accent); }
+  function closePicker() { picker.hidden = true; abtn.setAttribute("aria-expanded", "false"); }
+  let clickTimer = 0;
+  abtn.addEventListener("click", () => {
+    if (clickTimer) { clearTimeout(clickTimer); clickTimer = 0; picker.hidden ? openPicker() : closePicker(); }
+    else clickTimer = setTimeout(() => { clickTimer = 0; cycle(); }, 260);
+  });
+  picker.addEventListener("click", e => { const b = e.target.closest(".sw"); if (b) setAccent(b.dataset.c); });
+  $("#p-custom").addEventListener("input", e => setAccent(e.target.value));
+  $("#p-hex").addEventListener("change", e => { const v = e.target.value.trim(); setAccent(v.startsWith("#") ? v : "#" + v) || (e.target.value = accent); });
+  document.addEventListener("pointerdown", e => { if (!picker.hidden && !e.target.closest("#picker, #accent-btn")) closePicker(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !picker.hidden) closePicker(); });
+  setAccent(accent);
+
+  // brand: smooth scroll to the very top, keep the URL clean
+  $(".brand").addEventListener("click", e => { e.preventDefault(); scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }); history.replaceState(null, "", location.pathname); });
 
   // ---- terminal ----
   const term = $("#term"), tin = $("#term-input");
-  const print = s => { term.textContent += s + "\n"; term.scrollTop = term.scrollHeight; };
-  const CMDS = {
-    help: () => "commands: whoami  projects  stack  now  contact  github  clear",
-    whoami: () => "aditya kalavala\ncs & ai @ purdue, class of 2028\nco-founder, codeedu",
-    projects: () => PROJECTS.map(p => "· " + p.name.toLowerCase()).join("\n") + "\n(click a card above for details)",
-    stack: () => Object.entries(STACK).map(([k, v]) => k + ": " + v.join(", ")).join("\n"),
-    now: () => "agent runtimes, ugly real-world documents,\nand path planning for a robot.",
-    contact: () => linkItems.map(([l, u]) => l.toLowerCase() + ": " + u.replace("mailto:", "")).join("\n"),
-    github: () => { window.open(LINKS.github, "_blank", "noopener"); return "opening github…"; },
-    clear: () => { term.textContent = ""; return ""; },
-    sudo: () => "nice try."
+  const print = t => { term.textContent += t + "\n"; term.scrollTop = term.scrollHeight; };
+  const COLORS = { green: "#22c55e", teal: "#14b8a6", cyan: "#22d3ee", blue: "#3b82f6", indigo: "#6366f1", violet: "#a78bfa", purple: "#a78bfa", pink: "#f472b6", rose: "#fb7185", red: "#ef4444", orange: "#f97316", amber: "#fbbf24", yellow: "#eab308", lime: "#a3e635", white: "#f8fafc" };
+  const FILES = {
+    "about.txt": () => "cs & ai student at purdue (dean's list).\nbuilds llm agents, mobile apps and full-stack systems.\nco-founded codeedu.",
+    "contact.txt": () => linkItems.map(([l, u]) => u.replace("mailto:", "")).join("\n"),
+    "resume.pdf": () => { if (LINKS.resume) window.open(LINKS.resume, "_blank", "noopener"); return "opening resume.pdf…"; }
   };
-  print("hi, I'm aditya. type `help`.");
+  const findProject = q => PROJECTS.find(p => p.id === q || p.name.toLowerCase() === q || p.name.toLowerCase().replace(/\s+/g, "-") === q);
+  const open = url => { if (url) window.open(url, "_blank", "noopener"); return url ? "opening…" : "no link set."; };
+  const history_ = []; let hpos = 0;
+  const FORTUNES = ["a merge conflict is in your future.", "the bug is in the code you did not write.", "you will ship on a friday and it will be fine.", "your next idea needs one more cache.", "todays outage is tomorrows postmortem."];
+  const JOKES = {
+    sudo: "nice try. you are not in the sudoers file. this incident will be reported (to nobody).",
+    rm: "permission denied. my resume stays.",
+    vim: "you are in vim now. there is no way out. (:q! does nothing here.)",
+    emacs: "emacs needs three pinkies and a pot of coffee. none available.",
+    exit: "there is no escape. (try scrolling down.)",
+    ping: "pong. 64 bytes from aditya: time=0.1ms (it is a div, it is close).",
+    hello: "hello, world.",
+    hi: "hello, world.",
+    coffee: "418: i am a teapot.",
+    hack: "accessing mainframe… just kidding. this is a static page on github pages.",
+    matrix: "red pill or blue pill? the accent button has 18 more colours.",
+    git: "git blame says it was me. git push --force says please do not.",
+    python: "python: import antigravity (not installed here).",
+    npm: "npm install: 1,204 packages. this site has zero dependencies.",
+    fortune: () => FORTUNES[Math.floor(Math.random() * FORTUNES.length)]
+  };
+  const CMDS = {
+    help: () => "help  whoami  ls  cat <file|project>  open <project|github|linkedin|resume>\nprojects  stack  now  contact  email  github  linkedin  resume\ntheme <colour|#hex>  date  pwd  echo  history  neofetch  clear\n(tab completes, up/down for history. try a few weird ones.)",
+    whoami: () => "aditya kalavala\ncs & ai @ purdue, class of 2028\nco-founder, codeedu",
+    pwd: () => "/home/aditya",
+    date: () => new Date().toString().split(" GMT")[0],
+    echo: a => a.join(" "),
+    history: () => history_.map((c, i) => String(i + 1).padStart(3) + "  " + c).join("\n") || "(empty)",
+    ls: a => a[0] === "projects" || a[0] === "projects/" ? PROJECTS.map(p => p.id).join("  ") : "about.txt  contact.txt  resume.pdf  projects/",
+    cat: a => {
+      if (!a[0]) return "usage: cat <file|project>";
+      const key = a[0].toLowerCase().replace(/^projects\//, "");
+      if (FILES[key] && key !== "resume.pdf") return FILES[key]();
+      const p = findProject(key);
+      return p ? p.name + "\n" + p.blurb + "\nstack: " + p.stack.join(", ") : "cat: " + a[0] + ": no such file";
+    },
+    open: a => {
+      const t = (a[0] || "").toLowerCase();
+      if (t === "github") return open(LINKS.github);
+      if (t === "linkedin") return open(LINKS.linkedin);
+      if (t === "resume" || t === "resume.pdf") return FILES["resume.pdf"]();
+      const p = findProject(t);
+      if (p) { openProject(p.id); return "opening " + p.name + "…"; }
+      return "usage: open <project|github|linkedin|resume>";
+    },
+    projects: () => PROJECTS.map(p => "· " + p.id).join("\n") + "\n(try: open wayport)",
+    stack: () => Object.entries(STACK).map(([k, v]) => k.toLowerCase() + ": " + v.join(", ")).join("\n"),
+    now: () => "agent runtimes, on-device ai, and path planning for a robot.",
+    contact: () => FILES["contact.txt"](),
+    email: () => LINKS.email || "no email set.",
+    github: () => open(LINKS.github),
+    linkedin: () => open(LINKS.linkedin),
+    resume: () => FILES["resume.pdf"](),
+    theme: a => {
+      const v = (a[0] || "").toLowerCase();
+      if (!v) return "usage: theme <" + Object.keys(COLORS).join("|") + "|#hex>";
+      return setAccent(COLORS[v] || v) ? "accent set to " + accent : "unknown colour: " + v;
+    },
+    neofetch: () => "aditya@purdue\n-------------\nos:     human 2028\nshell:  curiosity\nlangs:  python, typescript, swift\nfocus:  llm agents, mobile, full-stack\ntheme:  " + accent,
+    clear: () => { term.textContent = ""; return ""; }
+  };
+  const NAMES = [...new Set([...Object.keys(CMDS), ...Object.keys(JOKES)])].sort();
+  print("hi, i'm aditya. type `help`.");
   tin.addEventListener("keydown", e => {
-    if (e.key !== "Enter") return;
-    const raw = tin.value.trim(); tin.value = ""; if (!raw) return;
-    print("$ " + raw);
-    const fn = CMDS[raw.split(/\s+/)[0].toLowerCase()];
-    const out = fn ? fn() : "command not found: " + raw.split(/\s+/)[0] + " (try help)";
-    if (out) print(out);
+    if (e.key === "Enter") {
+      e.preventDefault();
+      const raw = tin.value.trim(); tin.value = ""; if (!raw) return;
+      history_.push(raw); hpos = history_.length;
+      print("$ " + raw);
+      const [cmd, ...args] = raw.split(/\s+/), c = cmd.toLowerCase();
+      let out;
+      if (CMDS[c]) out = CMDS[c](args);
+      else if (c in JOKES) out = typeof JOKES[c] === "function" ? JOKES[c]() : JOKES[c];
+      else if (c.startsWith("./") || c.startsWith("cd")) out = "this is a tiny shell. try `ls`.";
+      else out = "command not found: " + cmd + " (try help)";
+      if (out) print(out);
+    } else if (e.key === "ArrowUp") { e.preventDefault(); if (hpos > 0) tin.value = history_[--hpos]; }
+    else if (e.key === "ArrowDown") { e.preventDefault(); tin.value = hpos < history_.length - 1 ? history_[++hpos] : (hpos = history_.length, ""); }
+    else if (e.key === "Tab") {
+      e.preventDefault();
+      const parts = tin.value.split(/\s+/), last = (parts.pop() || "").toLowerCase();
+      const pool = parts.length ? [...PROJECTS.map(p => p.id), ...Object.keys(FILES), "github", "linkedin", "resume", ...Object.keys(COLORS)] : NAMES;
+      const m = pool.filter(n => n.startsWith(last));
+      if (m.length === 1) tin.value = [...parts, m[0]].join(" ") + " ";
+      else if (m.length > 1) print(m.join("  "));
+    }
   });
 
   // ---- command palette ----
@@ -300,7 +396,7 @@
     ["Open GitHub", "link", () => window.open(LINKS.github, "_blank", "noopener")],
     ...(LINKS.linkedin ? [["Open LinkedIn", "link", () => window.open(LINKS.linkedin, "_blank", "noopener")]] : []),
     ...(LINKS.resume ? [["Open résumé", "link", () => window.open(LINKS.resume, "_blank", "noopener")]] : []),
-    ["Change accent colour", "theme", () => setAccent(ai + 1)]
+    ["Pick accent colour…", "theme", () => setTimeout(openPicker, 80)]
   ];
   let sel = 0, shown = ACTIONS;
   function renderPalette() {
@@ -310,7 +406,7 @@
     plist.innerHTML = shown.map((a, i) => `<li role="option" aria-selected="${i === sel}" data-i="${i}">${esc(a[0])}<small>${a[1]}</small></li>`).join("") || `<li>No matches</li>`;
   }
   function run(i) { const a = shown[i]; if (!a) return; pal.close(); setTimeout(a[2], 50); }
-  function openPalette() { if (modal.open) modal.close(); pin.value = ""; sel = 0; renderPalette(); pal.showModal(); pin.focus(); }
+  function openPalette() { if (modal.open) modal.close(); pin.value = ""; sel = 0; renderPalette(); lockEl.classList.add("lock"); pal.showModal(); pin.focus(); }
   $("#palette-btn").addEventListener("click", openPalette);
   addEventListener("keydown", e => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); pal.open ? pal.close() : openPalette(); }
@@ -323,6 +419,7 @@
   });
   plist.addEventListener("click", e => { const li = e.target.closest("li[data-i]"); if (li) run(+li.dataset.i); });
   pal.addEventListener("click", e => { if (e.target === pal) pal.close(); });
+  pal.addEventListener("close", unlock);
 
   // ---- anonymous click counts (no cookies, no IPs, honors Do Not Track) ----
   const optOut = navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true;

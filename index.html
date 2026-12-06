@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aditya Kalavala — CS &amp; AI @ Purdue</title>
-  <meta name="description" content="Aditya Kalavala: Purdue CS &amp; AI student building agentic systems, document pipelines and learning tools. Co-founder of CodeEdu.">
+  <meta name="description" content="Aditya Kalavala: Purdue CS &amp; AI student building LLM agents, mobile apps and full-stack systems. Co-founder of CodeEdu.">
   <meta name="theme-color" content="#0b1020">
   <meta property="og:title" content="Aditya Kalavala">
-  <meta property="og:description" content="CS &amp; AI @ Purdue. Agentic systems, document pipelines, learning tools.">
+  <meta property="og:description" content="CS &amp; AI @ Purdue. LLM agents, mobile apps, full-stack systems.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1020'/%3E%3Cpath d='M9 23 16 8l7 15M12 18h8' stroke='%2322c55e' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +28,11 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-tools">
-      <button class="chip-btn" id="accent-btn" type="button" aria-label="Change accent colour" title="Change accent colour"><i class="dot"></i></button>
+      <button class="chip-btn" id="accent-btn" type="button" aria-label="Accent colour: click to cycle, double-click for picker" aria-expanded="false" title="Click to cycle, double-click to pick a colour"><i class="dot"></i></button>
+      <div class="picker" id="picker" hidden role="dialog" aria-label="Accent colour picker">
+        <div class="sw-grid"></div>
+        <div class="p-row"><input type="color" id="p-custom" value="#22c55e" aria-label="Custom colour"><input type="text" id="p-hex" value="#22c55e" maxlength="7" spellcheck="false" aria-label="Hex colour"></div>
+      </div>
       <button class="chip-btn kbd" id="palette-btn" type="button" aria-label="Open command palette">
         <span>Search</span><kbd id="kbd-hint">Ctrl K</kbd>
       </button>
@@ -39,29 +43,27 @@
     <section class="hero" id="top">
       <p class="eyebrow reveal">Purdue University · CS &amp; AI · Class of 2028</p>
       <h1 class="reveal">Aditya<br>Kalavala<span class="cursor" aria-hidden="true"></span></h1>
-      <p class="role reveal">I build <span id="rotator" class="rot">agentic systems</span></p>
-      <p class="lede reveal">Student engineer working on LLM agents, document pipelines and learning tools, plus the nonprofit that taught 800+ people to hack.</p>
+      <p class="role reveal">I build <span id="rotator" class="rot">LLM agents</span></p>
+      <p class="lede reveal">Software engineer building LLM agents, mobile apps and full-stack systems.</p>
       <div class="cta reveal">
         <a class="btn primary" href="#projects">See projects</a>
         <a class="btn" href="#contact">Get in touch</a>
         <a class="btn ghost" id="resume-link" href="#" hidden>Résumé ↗</a>
       </div>
       <ul class="stats reveal" aria-label="Highlights">
-        <li><b data-count="800" data-suffix="+">0</b><span>hackathon participants</span></li>
-        <li><b data-count="10">0</b><span>countries reached by CodeEdu</span></li>
-        <li><b data-count="308" data-suffix="M+">0</b><span>records analyzed in one pipeline</span></li>
+        <li><b data-count="15">0</b><span>AI agents orchestrated in Wayport</span></li>
+        <li><b data-count="10000" data-suffix="+">0</b><span>data points/sec ingested at 99.9% integrity</span></li>
+        <li><b data-count="800" data-suffix="+">0</b><span>hackathon participants via CodeEdu</span></li>
       </ul>
       <a class="scroll-hint" href="#about" aria-label="Scroll to about">↓</a>
     </section>
 
     <section id="about" class="section">
-      <h2 class="reveal"><span class="idx">01</span> About</h2>
+      <h2 class="reveal">About</h2>
       <div class="about-grid">
         <div class="bio reveal">
-          <p>I'm a computer science and AI student at Purdue (Dean's List) who likes problems where software meets messy real-world input: scanned tax forms, children's attention, travel itineraries, long agent transcripts.</p>
-          <p>Most of what I build is agentic or document-heavy. At Capital One I built an autonomous pipeline where Claude Code plans and runs SQL against Snowflake. Through Purdue Venture Consulting I shipped an on-device K-1 scanner now used on real tax documents. On the side I build apps like Chiron, an adaptive learning app for grades K–4, and Wayport, an agentic business-travel platform.</p>
-          <p>I co-founded <a href="#proj-codeedu" data-open="codeedu">CodeEdu</a>, a nonprofit that runs hackathons and free online classes worldwide. Before that I taught coding, math and swimming, which is probably why I care about explaining things clearly.</p>
-          <p class="muted">Interests: AI/ML, quantitative finance and market microstructure, systems engineering, early-stage startups.</p>
+          <p>I'm a CS and AI student at Purdue (Dean's List) who builds LLM agents, mobile apps and full-stack systems.</p>
+          <p>I've shipped an autonomous Claude Code pipeline at Capital One, an on-device K-1 scanner used on real tax forms, and apps like Chiron and Wayport. I also co-founded <a href="#proj-codeedu" data-open="codeedu">CodeEdu</a>, a nonprofit running hackathons and free classes worldwide.</p>
         </div>
         <aside class="card terminal reveal" aria-label="Quick facts">
           <div class="term-bar"><i></i><i></i><i></i><span>~/aditya</span></div>
@@ -72,25 +74,25 @@
     </section>
 
     <section id="projects" class="section">
-      <h2 class="reveal"><span class="idx">02</span> Projects</h2>
+      <h2 class="reveal">Projects</h2>
       <p class="sub reveal">Things I've built. Click a card for the details.</p>
       <div class="filters reveal" role="tablist" aria-label="Filter projects" id="filters"></div>
       <div class="grid" id="grid"></div>
     </section>
 
     <section id="experience" class="section">
-      <h2 class="reveal"><span class="idx">03</span> Experience &amp; leadership</h2>
+      <h2 class="reveal">Experience &amp; leadership</h2>
       <ol class="timeline" id="timeline"></ol>
     </section>
 
     <section id="stack" class="section">
-      <h2 class="reveal"><span class="idx">04</span> Toolbox</h2>
-      <div class="stack reveal" id="stack"></div>
+      <h2 class="reveal">Toolbox</h2>
+      <div class="stack reveal" id="stack-grid"></div>
     </section>
 
     <section id="contact" class="section contact">
-      <h2 class="reveal"><span class="idx">05</span> Contact</h2>
-      <p class="big reveal">Working on something with agents, documents or education? Say hi.</p>
+      <h2 class="reveal">Contact</h2>
+      <p class="big reveal">Building something with LLM agents or mobile apps? Say hi.</p>
       <div class="links reveal" id="links"></div>
       <p class="muted reveal">Tip: press <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> to jump anywhere.</p>
     </section>
