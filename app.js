@@ -358,14 +358,12 @@
     fortune: () => nextFortune()
   };
   const CMDS = {
-    help: () => [
-      ["help", "this list"], ["whoami", "who i am"], ["ls", "list files"], ["cat <name>", "read a file or project"],
-      ["open <name>", "open a project or link"], ["projects", "my projects"], ["stack", "my tech stack"], ["now", "what i'm working on"],
-      ["contact", "how to reach me"], ["email", "my email"], ["github", "open github"], ["linkedin", "open linkedin"],
-      ["resume", "open my resume"], ["theme <colour>", "change accent (name or #hex)"], ["date", "current date"], ["pwd", "current directory"],
-      ["echo <text>", "repeat text"], ["history", "past commands"], ["neofetch", "system info"], ["clear", "clear the screen"]
-    ].map(([c, d]) => c.padEnd(15) + d).join("\n") + "\n\ntab completes, up/down for history.\ntry a few weird ones.",
-    whoami: () => "aditya kalavala\ncs & ai @ purdue\nco-founder, codeedu",
+    help: () => {
+      const c = ["help", "whoami", "ls", "cat <name>", "open <name>", "projects", "stack", "now", "contact", "email", "github", "linkedin", "resume", "theme <colour>", "date", "pwd", "echo <text>", "history", "neofetch", "clear"];
+      const rows = [];
+      for (let i = 0; i < c.length; i += 2) rows.push(c[i].padEnd(18) + (c[i + 1] || ""));
+      return rows.join("\n") + "\n\ntab completes, up/down for history.\ntry a few weird ones.";
+    },    whoami: () => "aditya kalavala\ncs & ai @ purdue\nco-founder, codeedu",
     pwd: () => "/home/aditya",
     date: () => new Date().toString().split(" GMT")[0],
     echo: a => a.join(" "),
