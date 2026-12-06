@@ -390,7 +390,7 @@
     },
     neofetch: () => "aditya@purdue\n-------------\nos:     human 2028\nshell:  curiosity\nlangs:  python, typescript, swift\nfocus:  llm agents, mobile, full-stack\ntheme:  " + accent,
     clear: () => { term.textContent = ""; return ""; },
-    secrets: () => "you found it. hidden commands:\n" + [...Object.keys(JOKES), ":q", ":q!", ":wq", ":x", ":w"].join("  ")
+    secrets: () => "you found it. hidden commands:\n" + Object.keys(JOKES).join("  ")
   };
   const NAUGHTY = new Set(["damn", "crap", "hell", "ass", "shit", "fuck", "bitch", "stupid", "idiot", "dumb"]);
   const isNaughty = raw => raw.toLowerCase().split(/[^a-z]+/).some(w => NAUGHTY.has(w));
