@@ -390,7 +390,7 @@
     },
     neofetch: () => "aditya@purdue\n-------------\nos:     human 2028\nshell:  curiosity\nlangs:  python, typescript, swift\nfocus:  llm agents, mobile, full-stack\ntheme:  " + accent,
     clear: () => { term.textContent = ""; return ""; },
-    secrets: () => "you found it. hidden commands:\n" + Object.keys(JOKES).join("  ") + "\nplus: vim, then try :q (also :q!  :wq  :x  :w)"
+    secrets: () => "you found it. hidden commands:\n" + [...Object.keys(JOKES), ":q", ":q!", ":wq", ":x", ":w"].join("  ")
   };
   const NAUGHTY = new Set(["damn", "crap", "hell", "ass", "shit", "fuck", "bitch", "stupid", "idiot", "dumb"]);
   const isNaughty = raw => raw.toLowerCase().split(/[^a-z]+/).some(w => NAUGHTY.has(w));
@@ -409,7 +409,7 @@
     if (++vimTries >= 5) { inVim = false; vimTries = 0; return "...fine. vim lets you go this time. you are out. do not tell anyone."; }
     return VIM_FAILS[vimTries - 1] + "  (" + (5 - vimTries) + " more tries)";
   }
-  const NAMES = [...new Set([...Object.keys(CMDS), ...Object.keys(JOKES)])].filter(n => n !== "secrets").sort();
+  const NAMES = Object.keys(CMDS).filter(n => n !== "secrets").sort();
   print("hi, i'm aditya. type `help`.");
   tin.addEventListener("keydown", e => {
     if (e.key === "Enter") {
@@ -431,6 +431,7 @@
     else if (e.key === "Tab") {
       e.preventDefault();
       const parts = tin.value.split(/\s+/), last = (parts.pop() || "").toLowerCase();
+      if (!last) return;
       const pool = parts.length ? [...PROJECTS.map(p => p.id), ...Object.keys(FILES), "github", "linkedin", "resume", ...Object.keys(COLORS)] : NAMES;
       const m = pool.filter(n => n.startsWith(last));
       if (m.length === 1) tin.value = [...parts, m[0]].join(" ") + " ";
